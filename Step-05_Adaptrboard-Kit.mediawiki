@@ -1,0 +1,89 @@
+{|
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_parts.jpg">[[/images/adaptrboard_parts.jpg|width=400px|Adaptrboard Kit]]</a> 
+
+| :::::::::
+__TOC__
+|}
+= The Adaptrboard Kit =
+
+The Adaptrboard kit contains the interface hardware that allows you to convert the Molex and Dupont style connectors used on the Printrbot to the JST-XH style connectors used by the BTT SKR Mini E3. It also contains a interface circuit that allows the use of the Z Induction probe found on the Printrbot. This involves feeding 12v to the probe but then converting the output (which also comes back as 12v) down to 5v to feed to the SKR to avoid frying it. Finally, the kit also contains the various cables, zip ties, screws/bolts, and some labels necessary to connect everything together nice and cleanly.
+<br />
+
+== Open your kit: ==
+
+'''(This is a Beta kit as of 5/20/20 - the final version may be slightly different)'''
+
+
+:* Adaptrboard Kit 
+:** It should contain:
+:*** Boards
+:**** (1) Inductive PNP Probe Interface - Z stop, Fan 1 , Aux Fan 
+:**** (1) Stepper Motor Interface - 4 x 4 Pin (Molex) to (JST-XH) - X,Y,Z,E stepper motors
+:**** (1) Thermistor Interface - 2 x 2 Pin (Molex) to (JST-XH) Hotend + Heated Bed Thermistor
+:**** (1) X/Y End Stop Interface - 2 x 3 Pin (Molex) to (JST-XH) -  X, Y endstops
+:**** (1) Fan Interface - 1 x 2 Pin (Molex) to (JST-XH) - Fan 0
+:*** Cables
+:**** (4) 150mm 4 Pin (JST-XH) Female to Female cable - motors
+:**** (4) 150mm 2 Pin (JST-XH) Female to Female cable - fan, hotend, heated bed, thermistors
+:**** (3) 150mm 3 Pin (JST-XH) Female to Female - end stops, z probe
+:*** Mounting Hardware
+:**** (4) M3x10mm SS screw - SKR to Mount Board
+:**** (4) M3x15mm - 30mm Fan to Mount Board
+:**** (4) M3x25mm - Mount Board to Printrbot
+:*** Misc
+:**** (25) Zip-Ties
+:**** (18) Self Adhesive Lables (9 Printed + 9 Blank)
+<br />
+== Interface Boards ==
+=== Z-Probe Interface ===
+{|  
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_interfaceprobe.png">[[/images/adaptrboard_interfaceprobe.png|width=610px|Inductive Probe Interface]]</a> 
+| ::::  This interface board connects the Printrbot Inductive Z-Probe to the SKR. It supplies 12v power from the Fan0 port on the SKR to the probe, and converts the 12v probe output to 5v SKR input to its Z-Stop connector. The board also provides a connector for a secondary fan, often used to cool a Ubis 13 hot end.
+
+::::  Note - although the board used in this installation was a beta, and did not contain a second aux fan output to connect the SKR stepper shroud fan, the final version included in the kit may also contain this connector. In the beta kit, there are places on the board that this connector can be soldered on.
+
+|}
+<br />
+<br />
+
+=== Stepper Motor Interface ===
+{|  
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_interfacemotor.jpg">[[/images/adaptrboard_interfacemotor.jpg|width=500px| Stepper Motor Interface]]</a> 
+
+| :::: The Stepper Motor Interface board connects the SKR stepper driver outputs to the Printrbot motors. This board serves to convert the connectors used in the cabling without the need for the end user to have to create/crimp new cabling/connectors.
+|}
+
+<br />
+<br />
+=== Thermistor Interface ===
+{|  
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_interfacetherm.jpg">[[/images/adaptrboard_interfacetherm.jpg|width=450px| Thermistor Interface]]</a> 
+
+| ::::::::: The Thermistor Interface board connects the SKR T0 and TB thermistor input ports to the Printrbot thermistors. This board serves to convert the connectors used in the cabling without the need for the end user to have to create/crimp new cabling/connectors. Depending on whether your Printrbot has a heated bed or not, only one of the 2 connectors may end up being used.
+|}
+
+<br />
+<br />
+
+
+=== End Stop Interface ===
+{|  
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_interfaceendstop.jpg">[[/images/adaptrboard_interfaceendstop.jpg|width=320px| Endstop Interface]]</a> 
+
+| ::::::::: This interface board connects the X/Y Endstops from the Printrbot to the X-Stop / Y-Stop ports on the SKR. Again, this board is used simple to convert the cabling without requiring the end user to modify the existing connectors on the Printrbot cables. 
+|}
+
+<br />
+<br />
+=== Fan Interface ===
+{|  
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_interfacefan.jpg">[[/images/adaptrboard_interfacefan.jpg|width=250px| Fan Interface]]</a> 
+
+| :::::::::::: The Fan Interface board connects the SKR Fan0 output port to the Printrbot secondary fan. This fan is not always present, but when it is, was often used as an always on fan to cool the extruder. The interface board is simply an aid in converting the cable connectors used from what is found in a Printrbot to the JST-XH connectors used on the SKR.
+|}
