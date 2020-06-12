@@ -1,0 +1,7 @@
+
+[[/images/adaptrboard_float.png|width=600px|Adaptrboard / BTT SKR Mini E3]]
+
+
+= Welcome to the Adaptrboard wiki! =
+
+[[Overview|Installation Instructions]]
