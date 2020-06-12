@@ -68,6 +68,6 @@ There are also a variety of optional pieces you may need or wish to include in y
 
 <br />
 == Optional Add-ons ==
-:* [[Step13_AddOns#bigtreetech-tft35-v30|TFT Screen]]
-:* [[Step13_AddOns#printrbot-led--neopixel|NeoPixel LEDs]]
+:* [[Step 13_AddOns#bigtreetech-tft35-v30|TFT Screen]]
+:* [[Step 13_AddOns#printrbot-led--neopixel|NeoPixel LEDs]]
 
