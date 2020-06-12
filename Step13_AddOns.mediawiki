@@ -1,0 +1,133 @@
+{| 
+|-
+| = Add Ons =
+In addition to the standard parts, there are a few add-ons you may have or wish to add to your setup. Below are the installation notes for a few of these. 
+<br />
+<br />
+'''NOTE''' - using these add-ons '''may''' require you to recompile the firmware (although try the firmware from the [https://github.com/Printrbot/Adaptrboard Adaptrboard] site first, it may work without requiring you to recompile) . The instructions for recompiling Marlin are outside of the scope of what we can cover here, but it is not as difficult as it sounds, and I encourage you to try. Good instructions can be found online. The best place to start is '''[https://marlinfw.org/docs/basics/install.html here]'''. You can find the configuration files to get you started '''[https://github.com/Printrbot/Adaptrboard/tree/master/Simple%20Metal/Printrbot%20Simple%20Metal here]''' (or in one of the other directories in this repository depending on your printer type). 
+
+| :::::::::
+__TOC__
+|}
+
+
+
+
+<br />
+<br />
+<br />
+== BIGTREETECH TFT35 V3.0 ==
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_add_tft1.jpg">[[/images/adaptrboard_add_tft1.jpg|width=400px|BIGTREETECH TFT35 V3.0]]</a> 
+
+=== Installation ===
+
+# Use one of the gray connectors included in the TFT kit to connect EXP1 on the SKR to EXP3 on the TFT
+# Use the black serial cable included to connect the TFT port on the SKR with the TFT port along the bottom of the TFT
+## https://github.com/bigtreetech/BIGTREETECH-TFT35-V3.0/blob/master/Hardware/connect.png
+## Note that the RST split cable goes to the left side (toward the center) of the SKR TFT port.
+# Turn on the printer.
+## You can switch between Touchscreen and Marlin mode by holding down the knob for 3 seconds then selecting which you want.
+# If you get a "No Printer Attached" message, make sure the Printer's Marlin firmware has been compiled with the following options:
+## In configuration.h, make sure the following are set like this: 
+  #define SERIAL_PORT 2
+  #define SERIAL_PORT_2 -1
+  #define BAUDRATE 115200
+:: Its important that you set the BAUDRATE to 115200, or else it will not connect.
+
+=== Custom Firmware ===
+
+One of the cool features of the BTT TFT35 is that it allows you to customize the firmware and graphics. Below are the instructions for doing so.
+
+# Download a copy of the firmware/graphics you wish to install:
+## BTT's official site: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
+## Philip Mally's site: https://github.com/Printrbot/Adaptrboard/tree/master/Big%20Tree%20Tech%20TFT%20LCD%20Custom%20Firmware
+# Copy the following onto the root of a SD Card:
+ TFT35                        (File Folder)
+ BIGTREE_TFT35_V3.0.26.1.bin  (BIN File)
+ config.ini                   (Configuration settings)
+<ol start='3'>
+<li>NOTE - There is currently a problem with the naming of some of the .bmp files when using the Unified Menu Material Theme. An error message is displayed when the new firmware/graphics are being loaded about the file not being found. Those missing icons are replaced with white squares in the main menu when using touch screen mode.  To correct this issue:</li>
+## In the <code>TFT35/bmp</code> folder, rename the following files:
+### <code>Status_Bed.bmp''    -> ''StatusBed.bmp</code>
+### <code>Status_Fan.bmp''    -> ''StatusFan.bmp</code>
+### <code>Status_Nozzle.bmp'' -> ''StatusNozzle.bmp</code>
+<li>Place the SD card into the TFT screen's SD Card slot.
+# Power On / Reboot
+</ol>
+
+
+<br />
+<br />
+
+== Printrbot LED / NeoPixel ==
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_add_led1.jpg">[[/images/adaptrboard_add_led1.jpg|width=400px|Printrbot LEDs]]</a> 
+<br />
+=== Installation ===
+{| 
+|-
+|# Take the existing connections from the Printrbot, and connect them to a 3-pin cable with a JST XH female connector on one end. Alternatively, get a 3-pin cable with JST-XH female connectors on both ends long enough to connect to the LED bar on one end and the SKR on the other.
+## Printrboard Connections
+### EXP2.1 / Pin 1  -> GND 
+### EXP2.5 / Pin 3  -> DATA
+### EXP2.2 / Pin 14 -> +5v
+# Connect the side of the cable with the JST connector to the SKR's Neopixel port 
+# Switch the jumper to the right of the NeoPixel port to "Motherboard Supply" power.
+## Basically this moves the jumper to the right side two pins - so there is an empty pin between the jumper and the Neopixel port
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_neopixel.jpg">[[/images/adaptrboard_diss_neopixel.jpg|width=800px|Printrboard NeoPixel Connections]]</a> 
+<br />
+<br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_add_led2.jpg">[[/images/adaptrboard_add_led2.jpg|width=800px|SKR Mini E3 NeoPixel Connections]]</a> 
+|}
+
+<br />
+=== Firmware ===
+# In <code>platformio.ini</code>:
+## Add the following 4 lines to the end of the <code>lip_deps'' section in the ''[common_stm32f1]</code> environment: 
+   https://github.com/CommandoreBombardiero/Adafruit_NeoPixel
+   # NOTE - You need to change the path to "delay.h" in 
+   # .pio\libdeps\STM32F013RC_btt_512K_USB\Adafruit_NeoPixel.cpp 
+   # to: #include "../../../../Marlin/src/HAL/shared/Delay.h"
+:: Make sure the only thing under <code>lip_ignore'' in that environment is ''SPI</code> (so remove the reference to "Adafruit_NeoPixel")
+<ol start='2'>
+<li> In <code>Configuration.h</code></li>
+## In the <code>NEOPIXEL</code> section, it should look like this:
+</ol>
+ <nowiki> // Support for Adafruit Neopixel LED driver
+ #define NEOPIXEL_LED
+ #if ENABLED(NEOPIXEL_LED)
+   #define NEOPIXEL_TYPE   NEO_GRBW // NEO_GRBW / NEO_GRB - four/three channel driver type (defined in Adafruit_NeoPixel.h)
+   //#define NEOPIXEL_PIN    PC7      // LED driving pin
+   //#define NEOPIXEL2_TYPE NEOPIXEL_TYPE
+   //#define NEOPIXEL2_PIN    5
+   #define NEOPIXEL_PIXELS 3        // Number of LEDs in the strip, larger of 2 strips if 2 neopixel strips are used
+   #define NEOPIXEL_IS_SEQUENTIAL   // Sequential display for temperature change - LED by LED. Disable to change all LEDs at once.
+   #define NEOPIXEL_BRIGHTNESS 255  // Initial brightness (0-255)
+   #define NEOPIXEL_STARTUP_TEST    // Cycle through colors at startup
+<ol start='3'>
+
+<li>Try to build</li>
+## This will load the correct libraries. But you will get an error complaining about not being able to find “delay.h”. 
+<li>Now in  <code>.pio\libdeps\STM32F013RC_btt_512K_USB\Adafruit_NeoPixel.cpp</code>:</li>
+## Change this line: 
+</ol>
+ #include <replace with path to Delay.h file>  
+To:
+ #include "../../../../Marlin/src/HAL/shared/Delay.h"
+<ol start='5'>
+<li>Build again and now everything should compile fine.</li>
+<li>Once up and running, you should be able to control the LEDs with <code>M150</code>. For example:</li> 
+ M150 B100                ; Turn on all LEDs as BLUE, medium brightness
+ M150 U255                ; Green, full brightness
+ M150 W255                ; White light, full brightness
+ M150 B255 R255           ; Kind of a purple (Blue+Red)
+ M150 W0                  ; Turn lights off (could also just send M150 with no parameters)
+</ol>
+
+Reference:
+:* [https://www.bountysource.com/issues/84361860-v1-2-rgb-neopixel-leds-working]
+:* [https://github.com/CommandoreBombardiero/Adafruit_NeoPixel]
+:* [https://sc01.alicdn.com/kf/Ha0f499e3ad214c4c8248ecfd0b25b5540/223899079/Ha0f499e3ad214c4c8248ecfd0b25b5540.jpg_.webp]
+
+
+
+
