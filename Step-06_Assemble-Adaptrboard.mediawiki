@@ -1,0 +1,174 @@
+{| 
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_float.png">[[/images/adaptrboard_assm_float.png|width=800px|Assembled Adaptrboard / SKR]]</a> 
+| :::::::::
+__TOC__
+|}
+
+= Assemble the Adaptrboard =
+
+<br />
+<br />
+== Underside ==
+
+Start with the underside of the Control Board Mount piece you printed out earlier.
+<br />
+<br />
+=== Attach the Stepper Motor Interface ===
+{|  
+|-
+| # The Interface board snaps into the large rectangular section on the bottom of the Control Board Mount.
+## The pins face outward, while the JST connectors face inward.
+## Snapping it into place may be a little difficult. I found it easiest to:
+### First angle the inside edge of the interface board under the inside inner lip of the holder
+### Then place a piece of thicker paper material (such as a business card) between the outer lip and the interface board
+### Push down on the outer edge of the interface board - it should slide along the card and into place
+### Then pull out the paper leaving the interface board snapped into the holder
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfacemotor_m.jpg">[[/images/adaptrboard_assm_interfacemotor_m.jpg|width=300px|Stepper Motor Interface]]</a> 
+|}
+<br />
+
+=== Attach the Thermistor Interface ===
+{|  
+|-
+| # The Thermistor Interface Board snaps into the smaller rectangular section to the left of the Motor Interface Board.
+## This time the pins face inward, while the JST connectors face outward.
+## Snapping it into place is easier than with the Motor Interface Board.
+## Once in place, secure it with a zip tie using the holes on either side of the board.
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfacetherm_m.jpg">[[/images/adaptrboard_assm_interfacetherm_m.jpg|width=270px|Thermistor Interface]]</a> 
+|}
+<br />
+
+
+=== Attach the EndStop Interface ===
+{|  
+|-
+| # The EndStop Interface Board snaps into the smaller rectangular section toward the bottom right of the mount board.
+## The pins face outward, while the JST connectors face inward.
+## Once in place, secure it with a zip tie using the holes on either side of the board.
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfaceendstop_m.jpg">[[/images/adaptrboard_assm_interfaceendstop_m.jpg|width=280px|EndStop Interface]]</a> 
+|}
+<br />
+<br />
+== Top Side ==
+
+Now flip the mounting board over to the top side. We will be attaching the Z-Probe interface board along with the BTT SKR Mini CPU.
+<br />
+
+=== Attach the Inductive Z-Probe Interface ===
+{|  
+|-
+| # In the final version of the kit, there should be an aux fan output connector on the Z-Probe interface board to the left of the Fan 1 out connector. This will be used to connect the stepper driver fan later on. </p>
+## On my beta kit, this was not attached, so before attaching the interface board to the Control Board mount, I soldered on a 2pin JST-XH 2.54mm connector <span style='color: red'>(not included)</span> into the empty aux fan holes to the left of the Fan connector.
+## Make sure to pay attention to the orientation of the connector. +/- is marked on the board and the opening in the connector should be facing outwards.
+## I used a JST-XH because that was the connector on my fan, but you might need to use a 2-Pin Micro JST 1.25 <span style='color: red'>(not included)</span> instead depending on what connector is on your 30x30mm fan. 
+# The Z-Stop Inductive Probe Interface Board snaps into the rectangular section in the bottom right of the mount board. 
+## There is a hole in the center of the interface board that aligns with a hole in the Control Board mount that you can use to make sure you are lined up correctly. But truthfully, it doesn't have to be exact.
+## This time the pins face out and the JST connector (opposite of the pins) faces in.
+## Secure in place using a tie wrap, but keep it a little loose for the moment and don't cut the end off of the tie wrap yet. You want to be able to slip some wires under it on the other side of the board later on before final tightening.
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfacezfan_m.jpg">[[/images/adaptrboard_assm_interfacezfan_m.jpg| width=220px|Z-Probe Interface - Aux Fan]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfacezfan2_m.jpg">[[/images/adaptrboard_assm_interfacezfan2_m.jpg| width=220px|Z-Probe Interface - Aux Fan]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_interfacezprobe.jpg">[[/images/adaptrboard_assm_interfacezprobe.jpg|width=220px|Z-Probe Interface]]</a> 
+|}
+<br />
+
+
+
+=== Attach the BTT SKR Mini E3 32Bit Control Board ===
+{|  
+|-
+|# If you are using the "M3 Nut" version of the Control Board Mount, flip the mounting board back over and push 4  M3 hex nuts <span style='color: red'>(not included in the kit)</span> into their appropriate openings. If you are using the plastite screw version, you can skip this step. <br /> <br /> <br /> <br />
+# Back on the front side of the mount board, align the BTT such that 4 of its mounting holes align with the holes in the mounting board. 
+# Secure in place using 4 plastite screws (or in the case of the "M3 Nut" version, 4 3x15mm bolts <span style='color: red'>(not included in the kit</span>).
+## Tighten them firmly, but making sure to put even tension on all four so as not to bend the board.
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_nuts.jpg">[[/images/adaptrboard_assm_nuts.jpg| width=270px|Control Board Mount - M3 Nuts]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_skr_bolt.jpg">[[/images/adaptrboard_assm_skr_bolt.jpg| width=270px|Control Board Mount - Bolt Locations]]</a>
+|}
+<br />
+=== Attach the Stepper Driver Heatsinks ===
+{|  
+|-
+|# Attach the 4 heat sinks to the BTT Mini E3 stepper drivers
+## Align the fins to that they are horizontal
+## Peel the backing off of the bottom
+## Press firmly into place, making sure to center on the little square chip
+:::::::::::::::: 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_heatsinks.jpg">[[/images/adaptrboard_assm_heatsinks.jpg| width=270px|Stepper Driver Heatsinks]]</a>
+|}
+<br />
+<br />
+
+
+=== Attach the MOSFET Heatsink (Optional) ===
+{|  
+|-
+|I am not sure if this will be included in the final kit, but it is a good idea to put a heat sink on the heated bed MOSFET. The heat sink I was provided with in my Beta kit was big enough to cover both the hot bed and the power MOSFETs, and then some. It also had a metalized adhesive that I was worried could potentially cause a short if the heatsink were to tip off the MOSFETs and onto the board. If you are providing your own, a heatsink approximately AAxBB would still cover both MOSFETs and be less likely to tip. Assuming you do have a large one, one idea is to only expose the part of the adhesive that will be touching the MOSFETs, and keep the other area covered (and non-conductive).
+# Use an exacto knife to score the adhesive backing cover in the area where the two MOSFETs will be pressing against the heat sink.
+# Peel away just this area of the backing
+## This prevents the rest of the conductive metal adhesive from being exposed
+## This is a precaution since the heatsink is so large - we don't want it to short out anything should one end fall down onto the board.
+# Gently press the heatsink onto the MOSFETs
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_mosfet_hs-1.jpg">[[/images/adaptrboard_assm_mosfet_hs-1.jpg| width=600px|MOSFET Heatsink]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_mosfet_hs-3.jpg">[[/images/adaptrboard_assm_mosfet_hs-3.jpg| width=600px|MOSFET Heatsink]]</a>
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_mosfet_hs-2.jpg">[[/images/adaptrboard_assm_mosfet_hs-2.jpg| width=600px|MOSFET Heatsink]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_mosfet_hs-4.jpg">[[/images/adaptrboard_assm_mosfet_hs-4.jpg| width=600px|MOSFET Heatsink]]</a>
+|}
+<br />
+<br />
+<br />
+== Wire the Interface Boards to the SKR ==
+{|  
+|-
+|# Connect the Z-Probe Interface Board to the SKR
+## Using a 2-pin cable, connect the Z-Stop Interface Board's power input (red connector) with FAN 1 on the SKR board.
+## Using a 2-pin cable, connect the Z-Stop Interface Board's Z-Stop port to the SKR's Z-Stop connector 
+# Connect the Stepper Driver Interface Board to the SKR
+## Connect the four 4-pin cables to the JST-XH connectors on the Stepper Interface Board
+## Flip the mount board over, and connect the other end of the cables to the XM,YM,ZM, and EM ports on the SKR.
+# Connect the Thermistor Interface Board to the SKR
+## Place the mount board so that the Thermistor Interface Board is at the top left: 
+### Using a 2-pin cable, connect the outer JST-XH connector on the interface board to the THB (Thermistor - Hot Bed) port on the SKR
+### Using a 2-pin cable, connect the inner JST-XH connector on the interface board to the TH0 (Thermistor - Extruder 0) port on the SKR
+## <span style='color: red'>Note - that it is possible that on the underside of the interface board, the Hot End and Bed connectors may be labeled in reverse. </span>Whatever the case, hook things up as described above. This keeps things nice and clean and avoids cable wires crossing over each other. The important things is that the hot bed and hot end thermistors are connected to the interface board in the same order that the cables connect from it to the SKR.
+# Connect the X/Y endstops on the interface board to the X Stop / Y Stop ports on the SKR 
+## The top plug on the interface board goes to the X Stop port on the SKR (left), the bottom goes to the Y Stop connector (to the right of the X stop).
+## <span style='color: red'>Note - In my beta kit, the wires were not long enough to reach</span> and I had to splice in some extra wire to correct this. This is why the connection to the SKR has red/black wires at the connector. I am told in the final kit the wire length will be increased from 100mm to 150mm, so this should not be an issue at that point.Also please note that the first picture to the right makes it look like the X-Stop connector at the interface board goes to the right connector (Y-Stop) on the SKR. This is not the case. The bottom (X-Stop) connector on the interface board goes to the left connector (X-Stop) on the SKR.
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_stepper1.jpg">[[/images/adaptrboard_wire_stepper1.jpg| width=900px|Stepper Driver Interface Connect]]</a>
+<br /><br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_therm1.jpg">[[/images/adaptrboard_wire_therm1.jpg| width=500px|Thermistor Interface Connect]]</a>
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_endstop1.jpg">[[/images/adaptrboard_wire_endstop1.jpg| width=500px|EndStop Interface Connect]]</a>
+<br />
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_probe.jpg">[[/images/adaptrboard_wire_probe.jpg| width=900px|Z-Probe Interface Board connect]]</a>
+<br /><br /><br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_stepper2.jpg">[[/images/adaptrboard_wire_stepper2.jpg| width=600px|Stepper Driver Interface Connect]]</a>
+<br /><br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_therm2.jpg">[[/images/adaptrboard_wire_therm2.jpg| width=600px|Thermistor Interface Connect]]</a>
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_endstop2.jpg">[[/images/adaptrboard_wire_endstop2.jpg| width=600px|EndStop Interface Connect]]</a>
+<br /><br /><br /><br /><br /><br /><br />
+|}
+
+
+
+== Attach the Stepper Driver Fan ==
+{|  
+|-
+|# Procure a 30x30x15mm 12v fan <span style='color: red'>(not included in the kit)</span>
+# Hold it in place on the left side of the board next to the stepper drivers (covered with the heat sinks you put on earlier). 
+# Make sure power wire reaches the connector on the Z-Probe interface board, and that the connector is of the right type to plug into the aux fan out connector.
+## If it is not, you may need to procure the correct connector and/or replace/lengthen the wire
+# Before you attach the fan, do a test of screwing an M3 bolt into each of the two fan holes on the mount board, as well as the two holes on the fan shroud. 
+## Its better to do this before you attach the fan because it might take a bit of pressure to get the bolt started
+## Once it starts screwing in to the plastic, it will form its own threads, and you can back it out
+# Use 2 of the provided 3x15mm M3 bolts to attach the fan to the mounting board
+## The fan should be oriented so that the labeled side of the fan faces inwards toward the stepper drivers
+# Use the other 2 3x15mm M3 bolts to attach the fan shroud to the top two holes of the fan
+## The fan shroud should extend over the board and cover all 4 stepper drivers and their heat sinks
+# Plug the fan power wire into the aux fan connector on the Z-Probe interface board
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_fan1.jpg">[[/images/adaptrboard_wire_fan1.jpg| width=300px|Stepper Driver Fan Connect]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_wire_fan2.jpg">[[/images/adaptrboard_wire_fan2.jpg| width=300px|Stepper Driver Fan Connect]]</a>
+|}
+<br />
+<br />
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_assm_duck.jpg">[[/images/adaptrboard_assm_duck.jpg| width=600px|Assembled Adaptrboard/SKR]]</a>
