@@ -1,0 +1,28 @@
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_skr_float.png">[[/images/adaptrboard_skr_float.png|width=400px|Adaptrboard / BTT SKR Mini E3 v1.2]]</a> 
+<br />
+= Open the BTT Kit =
+
+<br />
+At a minimum, you will need to purchase a '''BIGTREETECH SKR Mini E3 V1.2 Control Board'''. However, now is a good time to get a little discount by purchasing a kit if you are interested in adding some other BTT items, such as a TFT touch screen. For the purposes of this install, I am using the '''BIGTREETECH SKR Mini E3 32Bit Control Board + TFT35 V3.0 Touch Screen Kit'''.
+
+
+<br />
+<br />
+
+
+{|  
+|-
+|  Open your kit:
+
+:* BIGTREETECH SKR Mini E3 32Bit Control Board + TFT35 V3.0 Touch Screen Kit
+:** It should contain:
+:*** (1) SKR MINI E3 V1.2
+:*** (1) TFT35 V3.0
+:*** (1) USB to mini
+:*** (2) EXP Connection Cables (Gray)
+:*** (1) TFT Connection Cable (Black)
+:*** (4) heatsinks
+:*** (1) Rubber Duck
+
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_skrkit.jpg">[[/images/adaptrboard_skrkit.jpg|width=400px|BIGTREETECH SKR Mini E3 32Bit Control Board + TFT35 V3.0 Touch Screen Kit]]</a> 
+|}
