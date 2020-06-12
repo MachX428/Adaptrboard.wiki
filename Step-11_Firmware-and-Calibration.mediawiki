@@ -1,0 +1,124 @@
+= Firmware Flashing and Basic Calibration =
+
+
+== Flash the Firmware ==
+
+# Get the appropriate firmware from the Adaptrboard github website site:
+## https://github.com/Printrbot/Adaptrboard/tree/master/Simple%20Metal For the Simple Metal
+## Choose the <code>Printrbot Simple Metal HB</code> folder if you have a heated bed, otherwise just choose the <code>Printrbot Simple Metal</code> folder.
+## Download the <code>firmware.bin</code> file
+# Copy the <code>firmware.bin</code> file to a Micro SD memory card
+## The file needs to be named exactly as it is: <code>firmware.bin</code>, all lowercase
+# Insert the memory card into the SKR board, and power on.
+## After a few seconds, the status light will blink. It will stop blinking once the firmware update is complete.
+# Reconnect to the Printer using whatever method you did earlier (Octoprint, etc).
+# Examine the Terminal Output.
+## You should now have a different firmware startup message
+
+== Check the Motors ==
+
+# Issue some basic commands to move the X left/right, Y forward/back, Z up/down, and extruder extrude/retract
+## Make sure each of these is moving in the correct direction
+## If they are not, you likely installed one of the connectors reversed.
+### Make a note of which movements are reversed, so you can correct the connectors in a moment.
+
+== Check the Endstops ==
+
+# Move the head to the '''center''' of the printbed
+## Make sure the Z-Probe light is not on. If it is, move the head up until it turns off.
+# Issue an Endstop Status check in the terminal: <code>M119</code>
+## The result should look like this: 
+ Send: M119
+ Recv: Reporting endstop status
+ Recv: x_min: open
+ Recv: y_max: open
+ Recv: z_min: open
+ Recv: ok
+<ol start='3'>
+<li> Move the head to the '''center left''' of the printbed.<\li>
+## Issue another <code>M119</code>.
+## The x_min should now say <code>TRIGGERED</code>
+### If a different axis says triggered, you have an endstop connector on the wrong port
+<li>Move the head to the '''center back''' of the printbed.<\li>
+## Issue another <code>M119</code>.
+## The y_max should now say <code>TRIGGERED</code>
+### Again, if a different axis says triggered, you have an endstop connector on the wrong port.
+<li>Finally move the head back to the '''center''' of the bed, and slowly lower the head until the z-probe light comes on
+## The nozzle should be close to but not touching the bed.<\li>
+### If it is touching the bed, unscrew the nuts holding the Z-Probe in place and adjust it so that it is about 1mm above the nozzle and try again.
+## Issue another <code>M119</code>.
+## The z_min should now say <code>TRIGGERED</code>
+</ol>
+
+== Correct any Bad Connections then Home the Head ==
+# If any of your motors were going in the wrong direction, or your endstops were on the wrong port
+## Shut down the printer
+## Flip the connector from the motor to the Motor Interface Board for any motors that were going in the wrong direction
+## Swap the connectors for any endstops that were on the wrong ports
+## Go back and do the checks again
+# Once all the motor directions and endstops check out, issue a Home command (<code>M28</code> in the terminal) and make sure the head homes appropriately.
+
+
+== Set Basic Z-Probe Height ==
+
+:* Heat up your extruder. 
+:** Since the extruder will change in size ever so slightly, tuning should be done with it heated up to temperature you are going to be mostly printing at
+:** If you have a heated bed, warm that up as well to the temperature it will be mostly set at while printing.
+:* Set Z offset to 0.
+:** In the terminal, type: <code>M851 Z0</code>
+:** Save it to the firmware: <code>M500</code>
+:** Check it to make sure it took: <code>M501</code>
+:*** Look for the line that looks like: <code>Recv: echo:  M851 X20.00 Y0.00 Z0.00</code>
+:* Find approximate Z offset
+:** Send a <code>G90</code> to set absolute positioning
+:** Send a <code>G28</code> to home all axis
+:** Send a <code>G0 Z0</code> to set the nozzle at 0 above the bed
+:** Slip a piece of paper under the nozzle
+:** If it is not lightly touching/gripping
+:*** Send a <code>M211 S0</code> to turn off software endstops
+:*** Use the <code>G0 Z-x</code> command to move the nozzle lower, starting with 0.1 and progressively increasing x by 0.1 until the nozzle lightly touches the paper and offers a tiny bit of resistance as you move it. 
+:**** (ie <code>G0 Z-0.1'', ''G0 Z-0.2</code>, etc)
+:*** Validate the offset by issuing an <code>M114</code> command
+:**** The first Z in the response should match the value you sent with your last G0 command (ie, it should be Z:-x)
+:*** With the output of Z from <code>M114'', set the Z Probe offset with ''M851 Z-x</code>
+:*** Save it to EEPROM with <code>M500</code>
+:*** Validate it took with <code>M501</code>
+:**** The line with M851 should look like: <code>Recv: echo:  M851 X20.00 Y0.00 Z-x'' and reflect your last ''M851</code> command
+:*** Send <code>M211 S1</code> to turn back on the software endstops
+:** Turn off your extruder and heated bed.
+:* You can later tune this further by running some calibration prints and adjusting the height further until you get good '''1st Layer Squish''', but this is a good first pass.
+
+== PID Tuning ==
+:* Run the PID Auto-Tuning sequence
+:** The <code>M303</code> g-code command runs the PID tuning. It uses the following format:
+:*** <code>M303 E<extruder> S<temperature> C<cycles></code>
+:*** Example: <code>M303 E0 S210 C3</code> 
+:** The E option is the extruder number, and E0 indicates you are tuning the first extruder
+:** S is the temperature you want to run the tuning at. This should be close to the temperature you will use for printing.
+:** C is the number of cycles of tuning to run. We recommend 3.
+:* Once you run this command the autotuning process will start. The printer will cycle the temperature up and down over the course of several minutes. The output will look something like this: 
+ Send: M303 E0 S210 C3
+ Recv: PID Autotune start
+ Recv:  bias: 121 d: 121 min: 207.23 max: 213.13
+ Recv:  bias: 119 d: 119 min: 207.50 max: 212.50
+ Recv:  bias: 119 d: 119 min: 207.50 max: 212.50
+ Recv:  Ku: 60.61 Tu: 11.01
+ Recv:  Clasic PID
+ Recv:  Kp: 36.36
+ Recv:  Ki: 6.61
+ Recv:  Kd: 50.05
+ Recv: PID Autotune finished! Put the Kp, Ki and Kd constants into Configuration.h
+
+:* Set the PID Values
+:** When it is done, take the last three values provided and set these using the M301 command. For this example:
+:*** <code>M301 P36.36 I6.61 D50.05</code>
+:* Save the new values to EEPROM to make them permanent:
+:** Send the <code>M500</code> command
+:* Validate that the values got saved correctly:
+:** <code>M501</code> and check the M301 values reported to make sure they match.
+:* If you have a heated bed, follow the same process except use E-1 for the extruder number:
+:*** Use M303 to start the auto-tune: <code>M303 E-1 S60 C8</code>
+:*** This time use M304 to save the new values: <code>M304 P74.10 I9.53 D384.15</code> 
+:*** Again when you are done, make everything permanent with <code>M500</code>
+:*** Validate that the values got saved correctly with <code>M501</code>
+
