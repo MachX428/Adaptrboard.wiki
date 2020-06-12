@@ -1,0 +1,86 @@
+{| 
+|-
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_full.jpg">[[/images/adaptrboard_inst_full.jpg|width=600px|Wired Adaptrboard/SKR]]</a> 
+| 
+__TOC__
+|}
+
+= Wire up the new SKR / Adaptrboard =
+<br />
+<br />
+== Start with the bottom side ==
+{| 
+|-
+|* Attach the 4 stepper driver connectors 
+** The order is X,Y,Z,E from left to right along the top edge
+*** Again, make sure that the connectors are oriented the same way they were plugged into the printrboard.
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_stepper.jpg">[[/images/adaptrboard_inst_stepper.jpg|width=150px|Stepper Motor Connectors]]</a> 
+|-
+|* Next install the thermistor connectors 
+** TH0 - the extruder thermistor - connects on the right (closer to the center of the board)
+** THB - the extruder connector for your hot bed (if you have one) - connects on the left (closer to the edge of the board) 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_therm.jpg">[[/images/adaptrboard_inst_therm.jpg|width=150px|Thermistor Connectors]]</a> 
+|-
+|* Install the X/Y End Stop Connectors  
+** The Y endstop connector goes on the top (closer to the center of the board)
+** The X endstop connector goes on the bottom (closer to the bottom of the board)
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_endstop.jpg">[[/images/adaptrboard_inst_endstop.jpg|width=150px|EndStop Connectors]]</a>
+|}
+<br />
+<br />
+== Now flip the board over and do the top side ==
+{| 
+|-
+|* Attach the Z-Probe connector to the Z-Probe interface board 
+** The GND (black) wire is closest to the bottom/corner of the board
+** The Signal (blue) wire is closest to the center of the board
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_zprobe.jpg">[[/images/adaptrboard_inst_zprobe.jpg|width=150px|Z-Probe Connector]]</a> 
+|-
+|* Connect the fan <br /> (This is the fan whose speed you can control) 
+** Using a 2-pin cable, connect the outer JST-XH port on the Fan Interface Board to the FAN0 port on the SKR
+** Attach the FAN connector wire from your Printrbot to the other side of the Fan Interface Board
+** Zip-Tie the board down next to the Z-Probe Interface Board
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_fan1.jpg">[[/images/adaptrboard_inst_fan1.jpg|width=150px|Fan Connector]]</a> 
+|-
+|* Connect your Hot End fan (if you have one)    
+*: (This is the "always on" fan attached to your Ubis13 - or other - hot end) 
+** Attach the hot end fan to the fan connector on the Z-Probe interface board
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_fan2.jpg">[[/images/adaptrboard_inst_fan2.jpg|width=150px|Hot End Fan Connector]]</a>
+|-
+|* Connect your input power  
+** The Printrboard had either a 4 or 6 pin molex connection, which either plugged into a cable from an ATX style power supply, or to a power brick via a barrel connector. The SKR board uses a terminal block, so you will need to construct some way to get power from your power supply to that terminal block. 
+*** If you have an ATX power supply and had that plugged in directly to the Printrboard with a molex plug 
+****You can construct a connector using a female molex on one end that ties the 6 pins down a single red/black pair of 12 gauge wires. '''<span style='color: red'>(Not Included)</span>'''
+*** If you have a power brick 
+**** You can desolder the wires going to the molex connector from the barrel connector, and replace them with a new / longer pair of red/black 12 gauge wire. <span style='color: red'>(Not Included)</span>
+**** Alternatively, you can also just cut off the molex connector and crimp/splice in an extension to the existing wires so that they will reach the terminal block.
+** Once you have your input power down to a pair of red/black wires: 
+*** If you want the end with the plug outside of the printer, route the wires so that they go through one of the holes in the printer body.
+*** Screw the other ends of the wires into the terminal connector on the left side of the board.
+**** Red goes in the hole toward the center of the board, and black goes in the one toward the corner. 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_power1.jpg">[[/images/adaptrboard_inst_power1.jpg|width=150px|New Power Cable]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_power3.jpg">[[/images/adaptrboard_inst_power3.jpg|width=150px|New Power Cable (Sleeved)]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_power2.jpg">[[/images/adaptrboard_inst_power2.jpg|width=150px|Power Connect]]</a> 
+|-
+|* Connect your extruder power 
+** Snip off the 4-pin connector from the end of the extruder wire.
+** Strip 2-3 mm of insulation off of the ends
+** Insert into the E0 terminal on the bottom of the board. Red is on the right (toward the center of the board), Black is on the left. 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_e0power2.jpg">[[/images/adaptrboard_inst_e0power2.jpg|width=150px|Extruder Power Connect]]</a>
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_e0power1.jpg">[[/images/adaptrboard_inst_e0power1.jpg|width=150px|Extruder Power Connect]]</a>
+|-
+|* Connect your heated bed power (if applicable)
+** If you have a heated bed, it is likely that your existing wires will not reach to the new location of the terminal block.  
+** If it doesn't reach, either replace the wires with something that does reach, or attach an extension to the existing wires.
+** Insert into the HB  terminal on the bottom of the board. Red is on the right (toward the center), Black is on the left.
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_hbpower.jpg">[[/images/adaptrboard_inst_hbpower.jpg|width=150px|Heated Bed Connect]]</a> 
+|-
+|* If you want to use one of the existing holes in the side of the unit to slide a USB cable through, do it now and plug it into the board. 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_inst_usb.jpg">[[/images/adaptrboard_inst_usb.jpg|width=150px|USB Connect]]</a> 
+|}
+<br />
+<br />
+== Clean up the wiring, using the provided zip ties ==
+* Ensure that the wires don't stick far beyond the edges of the board
+* Ensure that the wires don't stick far below the underside of the board
+* They should not extend farther than the standoffs.
