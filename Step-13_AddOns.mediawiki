@@ -116,12 +116,13 @@ To:
 <ol start='5'>
 <li>Build again and now everything should compile fine.</li>
 <li>Once up and running, you should be able to control the LEDs with <code>M150</code>. For example:</li> 
+</ol>
  M150 B100                ; Turn on all LEDs as BLUE, medium brightness
  M150 U255                ; Green, full brightness
  M150 W255                ; White light, full brightness
  M150 B255 R255           ; Kind of a purple (Blue+Red)
  M150 W0                  ; Turn lights off (could also just send M150 with no parameters)
-</ol>
+
 
 Reference:
 :* [https://www.bountysource.com/issues/84361860-v1-2-rgb-neopixel-leds-working]
