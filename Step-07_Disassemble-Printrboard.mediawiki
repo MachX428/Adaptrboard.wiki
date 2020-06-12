@@ -1,0 +1,79 @@
+{| 
+|-
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_float.png">[[/images/adaptrboard_diss_float.png|width=400px|Printrboard Removed]]</a> 
+| :::::::::
+__TOC__
+|}
+= Disassemble the Old Printrboard =
+
+<br />
+<br />
+
+=== Create some extra labels ===
+{| 
+|-
+|The Adaptrboard kit comes with labels you will use during disassembly of the old Printrboard and wiring up the new SKR. There are a couple extra labels that you will likely need, depending on your setup. Use the extra empty labels beneath the existing ones to write up a few more:
+
+* 12v Power
+* Extruder Power
+* Bed Power (If you have a Heated Bed)
+* Hot End Fan (If you have one)
+* Fan
+* NeoPixel (If you have a Printrbot LED or NeoPixel)
+** LED: GND 
+** LED: +5v 
+** LED: Data
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_labels.jpg">[[/images/adaptrboard_diss_labels.jpg|width=800px|Labels]]</a> 
+|}
+<br />
+<br />
+=== Label the Connections as you Take Them Off ===
+<br />
+You will be removing the connections from the Printrboard. Before you take off each connection, label the wire(s) with one of your pre-made labels. If you run into any connections for which you don't have a label, make sure your figure out what the connection is and label it before removing it from the board. 
+{|
+|-
+|* Prep the machine
+** Unplug it from power
+** Flip it on its side in a space with plenty of lighting
+** Take a few pictures of the original connections, just in case
+|
+|-
+|* Label and disconnect the power input cable 
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_power.jpg">[[/images/adaptrboard_diss_power.jpg|width=400px|Power Cable Disconnect]]</a>
+|-
+|* Label and disconnect the 4 motor stepper connectors along the top (XM,YM,ZM,EM from left to right). Pay particular attention to the orientation of the stepper connections 
+** XM is blue to the left
+** YM is red to the left
+** ZM is blue to the left
+** EM is red to the left
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_steppers.jpg">[[/images/adaptrboard_diss_steppers.jpg|width=400px|Stepper Motor Disconnect]]</a>
+|-
+|* Label and disconnect the Fan
+* Label and disconnect the Hot End Thermistor (TH0)
+* Label and disconnect the Heated Bed Thermistor (THB) - if you have it
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_fanandth.jpg">[[/images/adaptrboard_diss_fanandth.jpg|width=400px|Fan / Thermistor Disconnect]]</a> 
+|-
+|* If you have a Printrbot LED set, label and disconnect the leads to EXP2 
+** Starting at the top right corner, pin 1 - this is GND
+** The pin right below it, either pin 2 or 14 depending on your numbering scheme, is +5v
+** Back on the top, the third pin from the right (either pin 3 or 5 depending on your numbering scheme), is DATA
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_neopixel.jpg>[[/images/adaptrboard_diss_neopixel.jpg|width=400px|LED (NeoPixel) Disconnect]]</a>
+|-
+|* Continuing along the bottom of the board, label and disconnect the endstop connectors 
+** X-STOP is on the left
+** Y-STOP is in the middle 
+** Z-Probe is on the right
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_endstops.jpg">[[/images/adaptrboard_diss_endstops.jpg|width=400px|EndStops Disconnect]]</a> 
+|-
+|* Finally, on the left of the board, label and disconnect the Extruder and Heatbed Power 
+** Extruder power (E0) is the one on the top.
+** Heated Bed power (HB), if you have a heated bed, is on the bottom in the green terminal connector.
+|<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_h0hb.jpg">[[/images/adaptrboard_diss_h0hb.jpg|width=400px|Extruder + Heated Bed Power Disconnect]]</a> 
+|}
+<br />
+<br />
+=== Unscrew the printrboard from the case ===
+* It is secured by 4 M3 bolts
+
+;:::::: <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_diss_empty.jpg">[[/images/adaptrboard_diss_empty.jpg|width=500px|No More Printrboard]]</a> 
+
