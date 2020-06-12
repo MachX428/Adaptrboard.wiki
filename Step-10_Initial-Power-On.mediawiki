@@ -1,0 +1,11 @@
+= Initial Power-On =
+# Manually move the head so that it is near the center of the bed and some number of inches above the bed surface
+# Connect the USB to your computer or raspberry pi
+## Again have some method of connecting to the Printrbot and issuing g-code commands (repetier/pronterface/Octoprint/etc).
+## I use Octoprint. In Octoprint go to the Terminal tab.
+# Turn on the power
+## Connect to the device
+## View the monitor - you should get some startup/firmware information
+### You now know the printer is alive and the new CPU running
+# Power off for now
+  
