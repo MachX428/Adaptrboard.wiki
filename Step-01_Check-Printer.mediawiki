@@ -1,0 +1,14 @@
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_float.png">[[/images/adaptrboard_float.png|width=500px|Adaptrboard / Printrbot Simple Metal]]</a> 
+
+
+= Ensure Printer is Functioning =
+
+Before you begin the conversion, it is important to test your printer to make sure it is functioning properly. This way you will be able to separate issues unrelated to the installation of the new CPU, and resolve them ahead of time. It also allows you to compare how your printer functions before and after the swap.
+
+== Steps ==
+
+# Print a test print
+## Good prints to try are:
+### [https://www.thingiverse.com/thing:763622  Benchy], or
+### [https://www.thingiverse.com/thing:1278865/files  XYZ 20mm Calibration Cube]
+# If the printer is not working properly, diagnose and fix it BEFORE starting this upgrade
