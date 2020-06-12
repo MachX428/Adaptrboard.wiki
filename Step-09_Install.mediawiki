@@ -1,0 +1,12 @@
+
+<a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_install_float.png">[[/images/adaptrboard_install_float.png|width=600px|Installed Adaptrboard/SKR]]</a> 
+
+= Install the SKR =
+
+# Start the 4 mounting bolts into the mounting board. Screw in until they just emerge from the standoffs
+# Pull the wire bundles back through the hole separating the stepper motor cavity from cpu cavity as much as possible while moving the board toward its intended mounting spot
+# Pull any power / USB cables through their holes as much as possible as well
+# Gently lower push the board into place
+# Screw in the 4 mounting bolts ensuring they line up and engage their mating standoffs on the printer case
+# Clean up the wiring using zip ties to make everything nice
+# Install the new front/back printed feet onto the Printrbot, to aid in clearance and air circulation
