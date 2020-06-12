@@ -1,0 +1,73 @@
+{|
+|-
+| <a href="https://raw.githubusercontent.com/wiki/MachX428/Adaptrboard/images/adaptrboard_float.png">[[/images/adaptrboard_float.png|width=500px|Adaptrboard / BTT SKR Mini E3]]</a> 
+| __TOC__
+|}
+
+
+
+= Adaptrboard Installation =
+<br />
+- Marco Busse
+<br />
+<br />
+
+These instructions will describe the process of upgrading your original '''[https://www.treatstock.com/machines/item/70-printrbot-simple-metal Printrbot Simple Metal]''' or '''[https://www.treatstock.com/machines/item/111-printrbot-play Printrbot Play]''' by swapping out the stock '''[https://reprap.org/wiki/Printrboard Printrboard]''' CPU  with a new '''[https://www.biqu.equipment/products/bigtreetech-skr-mini-e3-control-board-32-bit-integrated-tmc2209-uart-for-ender-4 BIGTREETECH SKR Mini E3 v1.2]''' using Philip Mally's '''[https://github.com/Printrbot/Adaptrboard Adaptrboard]'''. These instructions will focus on the Printrbot Simple metal, although the process for the Printrbot Play should be similiar.
+
+
+<br />
+== Parts you will need ==
+
+<br />
+=== Required ===
+
+
+In addition to your Printrbot Simple Metal (or other Printrbot printer), you will need the following:
+
+:* BIGTREETECH SKR Mini E3 V1.2
+:* Adaptrboard Kit (for your specific printer model)
+:* 3D printed Control Board Mount, Fan Shroud, and Front/Rear Feet (''see '''Step 2''' '')
+:* 30mm x 30mm x 15mm 12V Fan
+:* 2-Pin Micro JST 1.25 Connector Header (or whatever connector fits the fan above)
+:** ('''''May be included standard as part of future Adaptrboard kits''''')
+
+
+
+
+=== Optional ===
+
+
+There are also a variety of optional pieces you may need or wish to include in your install depending on your original equipment and installation choices. (See the '''[[parts|Parts]]''' page for more detail.)
+
+:* (4) M3x15 bolts - (For the M3 Nut version of the Mounting Board)
+:* (4) M3 Nuts - (For the M3 Nut version of the Mounting Board)
+:* (1) Heatsink - ~20mm x 10mm  - (to cover SKR heated bed and extruder MOSFETs)
+:* (1) 4 or 6 pin female ATX Molex connector + pins - ( to connect ATX power supply)
+:* (~4 feet) 12 gauge wire - ( to connect ATX power supply + heated bed)
+:* (1) 3 Pin JST-XH Female to Female Connector Cable - (to connect a Printrbot LED / NeoPixel board)
+:* Wire Strippers ( to connect ATX power supply / heated bed / NeoPixel / etc)
+:* Heatshrink wrap - ( to connect ATX power supply / heated bed / NeoPixel / etc)
+:* Crimping tools or soldering iron - ( to connect ATX power supply / heated bed / NeoPixel / etc)
+
+
+<br />
+== Instructions ==
+
+# [[Step 01_Check Printer|Ensure the Printer is Functioning]]
+# [[Step 02_Print pieces|Print the Pieces]]
+# [[Step 03_Current Settings|Note your Current Settings]]
+# [[Step 04_BTT Kit|Open the BTT Kit]]
+# [[Step 05_Adaptrboard Kit|Open the Adaptrboard Kit]]
+# [[Step 06_Assemble Adaptrboard|Assemble the Adaptrboard / SKR Mini]]
+# [[Step 07_Disassemble Printrboard|Disassemble the Printrboard]]
+# [[Step 08_Wireup SKR|Wire up the Adaptrboard / SKR Mini]]
+# [[Step 09_Install|Install the new CPU]]
+# [[Step 10_Initial Power-On|Initial Power-On]]
+# [[Step 11_Firmware and Calibration|Update the Firmware / Basic Calibration]]
+# [[Step 12_Test Print|Test Print]]
+
+<br />
+== Optional Add-ons ==
+:* [[Step13_AddOns#bigtreetech-tft35-v30|TFT Screen]]
+:* [[Step13_AddOns#printrbot-led--neopixel|NeoPixel LEDs]]
+
