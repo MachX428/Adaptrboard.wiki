@@ -53,6 +53,8 @@ There are also a variety of optional pieces you may need or wish to include in y
 <br />
 == Instructions ==
 
+(Click on each link below to expand)
+
 # [[Step 01_Check Printer|Ensure the Printer is Functioning]]
 # [[Step 02_Print pieces|Print the Pieces]]
 # [[Step 03_Current Settings|Note your Current Settings]]
